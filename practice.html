@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practice</title>
+</head>
+<body>
+    <h2>Q: Apna naam kya hai?</h2>
+
+    <form method="POST">
+        <textarea name="answer" rows="4" cols="40">{{ answer }}</textarea><br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if message %}
+        <h3 style="color:green;">{{ message }}</h3>
+    {% endif %}
+
+    <br>
+    <a href="/home">Back</a>
+</body>
+</html>
