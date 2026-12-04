@@ -1,0 +1,23 @@
+<h1>Quiz</h1>
+<p>Test your English - Soft Skills</p>
+<div id="quiz"></div>
+<button onclick="loadQuiz()">Start Quiz</button>
+<br><br>
+<a href="/dashboard">Back to Dashboard</a>
+
+<script>
+async function loadQuiz(){
+  let res = await fetch('/api/quiz');
+  let data = await res.json();
+  let html = "";
+  data.forEach(q => {
+    html += `<p>${q.id}. ${q.q}</p><input type="text" placeholder="Your answer"><br>`;
+  });
+  html += `<button onclick="submitQuiz()">Submit</button>`;
+  document.getElementById('quiz').innerHTML = html;
+}
+
+function submitQuiz(){
+  alert("Quiz Submitted! Great Job!");
+}
+</script>
